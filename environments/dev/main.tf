@@ -55,10 +55,11 @@ module "aks" {
 
 
 module "pip" {
-  source   = "../../modules/azurerm_public_ip"
-  pip_name = "pip-dev-AppAdi"
-  rg_name  = "rg-dev-AppAdi"
-  location = "centralindia"
-  sku      = "Basic"
-  tags     = local.common_tags
+  depends_on = [module.rg]
+  source     = "../../modules/azurerm_public_ip"
+  pip_name   = "pip-dev-AppAdi"
+  rg_name    = "rg-dev-AppAdi"
+  location   = "centralindia"
+  sku        = "Basic"
+  tags       = local.common_tags
 }

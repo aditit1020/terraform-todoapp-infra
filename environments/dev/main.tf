@@ -17,7 +17,7 @@ module "rg" {
 module "acr" {
   depends_on = [module.rg]
   source     = "../../modules/azurerm_container_registry"
-  acr_name   = "acr-dev-app-adi01"
+  acr_name   = "acrdevappadi01"
   rg_name    = "rg-dev-AppAdi"
   location   = "centralindia"
   tags       = local.common_tags

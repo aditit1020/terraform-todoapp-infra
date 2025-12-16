@@ -1,0 +1,22 @@
+trigger: none
+pool: 
+  name: azurevm_self
+jobs:
+- job: SonarQubeScanning
+  steps:
+  - task: SonarQubePrepare@8
+    displayName: SonarQube Scanning Configuration Analysis
+    inputs:
+      SonarQube: 'abc-svc'
+      scannerMode: 'cli'
+      configMode: 'manual'
+      cliProjectKey: 'sunil_project_2'
+      cliProjectName: 'sunil_project_2'
+      cliSources: '.'
+  - task: SonarQubeAnalyze@8
+    displayName: SonarQube Code Analysis
+    inputs:
+      jdkversion: 'JAVA_HOME_17_X64'
+  - task: SonarQubePublish@8
+    inputs:
+      pollingTimeoutSec: '300'
